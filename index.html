@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sepolia Wallet Transfer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Sepolia Wallet Transfer</h1>
+    <p class="network-badge">Sepolia Testnet</p>
+
+    <div class="wallets-row">
+      <!-- Wallet A -->
+      <div class="wallet-card" id="walletA">
+        <div class="wallet-header">
+          <span class="wallet-label">Wallet A</span>
+          <span class="status-dot" id="statusA"></span>
+        </div>
+        <div class="wallet-address" id="addressA">0x...</div>
+        <div class="wallet-balance">
+          <span class="balance-value" id="balanceA">-</span>
+          <span class="balance-unit">ETH</span>
+        </div>
+        <button class="btn btn-refresh" onclick="refreshBalance('A')">Refresh Balance</button>
+      </div>
+
+      <!-- Transfer Arrow -->
+      <div class="transfer-arrow" id="directionArrow">
+        <span>→</span>
+      </div>
+
+      <!-- Wallet B -->
+      <div class="wallet-card" id="walletB">
+        <div class="wallet-header">
+          <span class="wallet-label">Wallet B</span>
+          <span class="status-dot" id="statusB"></span>
+        </div>
+        <div class="wallet-address" id="addressB">0x...</div>
+        <div class="wallet-balance">
+          <span class="balance-value" id="balanceB">-</span>
+          <span class="balance-unit">ETH</span>
+        </div>
+        <button class="btn btn-refresh" onclick="refreshBalance('B')">Refresh Balance</button>
+      </div>
+    </div>
+
+    <!-- Transfer Form -->
+    <div class="transfer-section">
+      <h2>Send ETH</h2>
+      <div class="form-group">
+        <label for="fromWallet">From</label>
+        <select id="fromWallet" onchange="updateDirection()">
+          <option value="A">Wallet A</option>
+          <option value="B">Wallet B</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="toWallet">To</label>
+        <select id="toWallet" onchange="updateDirection()">
+          <option value="B">Wallet B</option>
+          <option value="A">Wallet A</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="amount">Amount (ETH)</label>
+        <input type="number" id="amount" step="0.0001" min="0" placeholder="0.01">
+      </div>
+      <div class="gas-info" id="gasInfo">
+        Estimated Gas: <span id="gasEstimate">-</span>
+      </div>
+      <button class="btn btn-send" id="sendBtn" onclick="sendTransaction()">Send Transaction</button>
+    </div>
+
+    <!-- Private Key Input (for signing) -->
+    <div class="key-section">
+      <h2>Private Keys</h2>
+      <p class="key-warning">⚠ Never use real mainnet private keys here. Testnet only!</p>
+      <div class="form-group">
+        <label for="privKeyA">Wallet A Private Key</label>
+        <input type="password" id="privKeyA" placeholder="0x...">
+      </div>
+      <div class="form-group">
+        <label for="privKeyB">Wallet B Private Key</label>
+        <input type="password" id="privKeyB" placeholder="0x...">
+      </div>
+    </div>
+
+    <!-- Transaction Log -->
+    <div class="log-section">
+      <h2>Transaction Log</h2>
+      <div id="txLog" class="tx-log">
+        <p class="log-empty">No transactions yet.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.ethers.io/lib/ethers-5.7.2.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

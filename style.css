@@ -1,0 +1,362 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #0a0e17;
+  color: #e1e4e8;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+h1 {
+  text-align: center;
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  background: linear-gradient(135deg, #6e8efb, #a777e3);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+h2 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: #c9d1d9;
+}
+
+.network-badge {
+  text-align: center;
+  margin-bottom: 32px;
+  font-size: 13px;
+  color: #58a6ff;
+  background: rgba(88, 166, 255, 0.1);
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 12px;
+  margin-left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Wallet Cards */
+.wallets-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.wallet-card {
+  flex: 1;
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 12px;
+  padding: 24px;
+  transition: border-color 0.2s;
+}
+
+.wallet-card:hover {
+  border-color: #6e8efb;
+}
+
+.wallet-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.wallet-label {
+  font-weight: 600;
+  font-size: 16px;
+  color: #c9d1d9;
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #484f58;
+}
+
+.status-dot.connected {
+  background: #3fb950;
+  box-shadow: 0 0 6px rgba(63, 185, 80, 0.5);
+}
+
+.wallet-address {
+  font-size: 12px;
+  color: #8b949e;
+  word-break: break-all;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  margin-bottom: 16px;
+  padding: 8px;
+  background: #0d1117;
+  border-radius: 6px;
+}
+
+.wallet-balance {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.balance-value {
+  font-size: 28px;
+  font-weight: 700;
+  color: #e1e4e8;
+}
+
+.balance-unit {
+  font-size: 14px;
+  color: #8b949e;
+}
+
+/* Buttons */
+.btn {
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  width: 100%;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-refresh {
+  background: #21262d;
+  color: #c9d1d9;
+  border: 1px solid #30363d;
+}
+
+.btn-refresh:hover:not(:disabled) {
+  background: #30363d;
+}
+
+.btn-send {
+  background: linear-gradient(135deg, #6e8efb, #a777e3);
+  color: #fff;
+  padding: 14px 24px;
+  font-size: 16px;
+  margin-top: 8px;
+}
+
+.btn-send:hover:not(:disabled) {
+  opacity: 0.9;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(110, 142, 251, 0.3);
+}
+
+.btn-send:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+/* Transfer Arrow */
+.transfer-arrow {
+  font-size: 32px;
+  color: #6e8efb;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  transition: transform 0.3s;
+}
+
+.transfer-arrow.reverse {
+  transform: rotate(180deg);
+}
+
+/* Transfer Section */
+.transfer-section {
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 13px;
+  color: #8b949e;
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+.form-group select,
+.form-group input {
+  width: 100%;
+  padding: 10px 12px;
+  background: #0d1117;
+  border: 1px solid #30363d;
+  border-radius: 8px;
+  color: #e1e4e8;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.form-group select:focus,
+.form-group input:focus {
+  border-color: #6e8efb;
+}
+
+.gas-info {
+  font-size: 13px;
+  color: #8b949e;
+  margin-bottom: 8px;
+  padding: 8px 12px;
+  background: #0d1117;
+  border-radius: 6px;
+}
+
+#gasEstimate {
+  color: #e1e4e8;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+}
+
+/* Key Section */
+.key-section {
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.key-warning {
+  font-size: 13px;
+  color: #d29922;
+  margin-bottom: 16px;
+  padding: 8px 12px;
+  background: rgba(210, 153, 34, 0.1);
+  border-radius: 6px;
+  border: 1px solid rgba(210, 153, 34, 0.2);
+}
+
+/* Transaction Log */
+.log-section {
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.tx-log {
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.log-empty {
+  color: #484f58;
+  text-align: center;
+  padding: 24px;
+  font-size: 14px;
+}
+
+.tx-entry {
+  padding: 12px;
+  border-bottom: 1px solid #21262d;
+  font-size: 13px;
+}
+
+.tx-entry:last-child {
+  border-bottom: none;
+}
+
+.tx-entry .tx-hash {
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  color: #58a6ff;
+  word-break: break-all;
+  font-size: 12px;
+}
+
+.tx-entry .tx-hash a {
+  color: #58a6ff;
+  text-decoration: none;
+}
+
+.tx-entry .tx-hash a:hover {
+  text-decoration: underline;
+}
+
+.tx-entry .tx-info {
+  color: #8b949e;
+  margin-bottom: 4px;
+}
+
+.tx-entry .tx-status {
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+.tx-status.pending {
+  color: #d29922;
+}
+
+.tx-status.confirmed {
+  color: #3fb950;
+}
+
+.tx-status.failed {
+  color: #f85149;
+}
+
+/* Loading spinner */
+.spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+  vertical-align: middle;
+  margin-right: 8px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .wallets-row {
+    flex-direction: column;
+  }
+
+  .transfer-arrow {
+    transform: rotate(90deg);
+  }
+
+  .transfer-arrow.reverse {
+    transform: rotate(270deg);
+  }
+
+  .balance-value {
+    font-size: 22px;
+  }
+}
